@@ -1,0 +1,44 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mongo.MongoReactiveAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.mongo.MongoReactiveDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.r2dbc.R2dbcAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.r2dbc.R2dbcDataAutoConfiguration
+  
+  webflux:
+    base-path: /api
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: with-databases
+  
+  autoconfigure:
+    exclude: []
+  
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/demo
+      database: demo
+  
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/demo
+    username: postgres
+    password: postgres
+    enabled: true
+
+logging:
+  level:
+    org.springframework.data.mongodb: DEBUG
+    org.springframework.data.r2dbc: DEBUG
+    io.r2dbc: DEBUG
+
