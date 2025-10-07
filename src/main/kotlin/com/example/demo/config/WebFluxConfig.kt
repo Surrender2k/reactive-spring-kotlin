@@ -1,8 +1,9 @@
 package com.example.demo.config
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.SerializationFeature
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
 import com.fasterxml.jackson.module.kotlin.KotlinModule
-import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.codec.ServerCodecConfigurer
 import org.springframework.http.codec.json.Jackson2JsonDecoder
@@ -24,9 +25,12 @@ class WebFluxConfig : WebFluxConfigurer {
     }
 
     override fun configureHttpMessageCodecs(configurer: ServerCodecConfigurer) {
-        val objectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
+        val objectMapper = ObjectMapper()
+            .registerModule(KotlinModule.Builder().build())
+            .registerModule(JavaTimeModule())
+            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+
         configurer.defaultCodecs().jackson2JsonEncoder(Jackson2JsonEncoder(objectMapper))
         configurer.defaultCodecs().jackson2JsonDecoder(Jackson2JsonDecoder(objectMapper))
     }
 }
-
